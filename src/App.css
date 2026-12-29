@@ -1,10 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap");
+
+.app-shell {
+  min-height: 180vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #0a1628;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
 .app-body {
   background-image: url("./assets/bg-image.jpeg");
-  min-height: 180vh;
-  min-width: auto;
   background-color: #0a1628;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  flex: 1;
+}
+
+/*Navbar*/
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #0a1628;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.navbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-link {
+  text-decoration: none;
+}
+
+.title h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4af37;
+  line-height: 1;
+}
+
+.nav-links-section {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.nav-link a {
+  position: relative;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: #ffffff;
+  padding-bottom: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: #d4af37;
+  transition: width 0.25s ease;
+}
+
+.nav-link a:hover,
+.nav-link a:focus-visible {
+  color: #d4af37;
+  outline: none;
+}
+
+.nav-link a:hover::after,
+.nav-link a:focus-visible::after {
+  width: 100%;
+}
+
+.icons-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  border-color: #d4af37;
+  color: #d4af37;
+  background-color: rgba(212, 175, 55, 0.08);
+  outline: none;
+}
+
+.nav-icon {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding: 0.875rem 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .title h1 {
+    font-size: 1.5rem;
+  }
+
+  .nav-links-section {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .nav-link a {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
 }

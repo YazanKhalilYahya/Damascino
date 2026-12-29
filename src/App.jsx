@@ -5,7 +5,7 @@ import Products from "./pages/Products";
 
 function App() {
   return (
-    <div>
+    <div className="app-shell">
       <Navbar />
       <main className="app-body">
         <Products />
