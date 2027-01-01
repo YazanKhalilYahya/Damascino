@@ -1,4 +1,3 @@
-import React from "react";
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
 import "../App.css";
 

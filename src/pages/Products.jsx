@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Products = () => {
   const url = "https://fakestoreapi.com/products";
@@ -8,8 +8,6 @@ const Products = () => {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const navigate = useNavigate();
-
-  const product_id = useParams();
 
   const categories = [
     "All",
