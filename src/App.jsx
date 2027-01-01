@@ -1,15 +1,14 @@
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
-import { Routes, Route } from "react-router-dom";
-
-import About from "./pages/About";
 import Products from "./pages/Products";
+import SingleProductPage from "./pages/SingleProductPage";
+import About from "./pages/About";
 import Cart from "./pages/Cart";
 import Favorites from "./pages/Favorites";
 import Checkout from "./pages/Checkout";
-import SingleProductPage from "./pages/SingleProductPage";
+import { Routes, Route, Navigate } from "react-router-dom";
+
 function App() {
   return (
     <div
@@ -19,6 +18,15 @@ function App() {
       <Navbar />
       <main className="app-body">
         <Routes>
+          <Route
+            path="/"
+            element={
+              <Navigate
+                to="/products"
+                replace
+              />
+            }
+          />
           <Route
             path="/products"
             element={<Products />}
@@ -43,8 +51,16 @@ function App() {
             path="/checkout"
             element={<Checkout />}
           />
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to="/products"
+                replace
+              />
+            }
+          />
         </Routes>
-        <Products />
       </main>
       <Footer />
     </div>
