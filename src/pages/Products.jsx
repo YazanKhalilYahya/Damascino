@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 const Products = () => {
   const url = "https://fakestoreapi.com/products";
@@ -6,6 +7,9 @@ const Products = () => {
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const navigate = useNavigate();
+
+  const product_id = useParams();
 
   const categories = [
     "All",
@@ -45,6 +49,61 @@ const Products = () => {
             product.category.toLowerCase() === selectedCategory.toLowerCase(),
         );
 
+  const addToCart = (product) => {
+    let cart = [];
+    try {
+      const saved = localStorage.getItem("cart");
+      const parsed = saved ? JSON.parse(saved) : [];
+      cart = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      cart = [];
+    }
+
+    const exists = cart.find((item) => item.id === product.id);
+    const updated = exists
+      ? cart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        )
+      : [
+          ...cart,
+          {
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            image: product.image,
+            quantity: 1,
+          },
+        ];
+
+    localStorage.setItem("cart", JSON.stringify(updated));
+  };
+
+  const addToFavorites = (product) => {
+    let favs = [];
+    try {
+      const saved = localStorage.getItem("favorites");
+      const parsed = saved ? JSON.parse(saved) : [];
+      favs = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      favs = [];
+    }
+
+    const exists = favs.some((item) => item.id === product.id);
+    if (!exists) {
+      const updated = [
+        ...favs,
+        {
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.image,
+        },
+      ];
+      localStorage.setItem("favorites", JSON.stringify(updated));
+    }
+  };
   return (
     <section>
       <h1 className="products-section-header">
@@ -84,7 +143,11 @@ const Products = () => {
                 key={id}
                 className="product-card"
               >
-                <div className="img-container">
+                <div
+                  className="img-container"
+                  onClick={() => navigate(`/products/${id}`)}
+                  style={{ cursor: "pointer" }}
+                >
                   <img
                     src={image}
                     alt={title}
@@ -99,8 +162,18 @@ const Products = () => {
                   <span>${price}</span>
                 </div>
                 <div className="buttons-section">
-                  <button className="add-to-cart-btn">add to cart</button>
-                  <button className="add-to-fav-btn">add to favorites</button>
+                  <button
+                    className="add-to-cart-btn"
+                    onClick={() => addToCart(product)}
+                  >
+                    add to cart
+                  </button>
+                  <button
+                    className="add-to-fav-btn"
+                    onClick={() => addToFavorites(product)}
+                  >
+                    add to favorites
+                  </button>
                 </div>
               </article>
             );

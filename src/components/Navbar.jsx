@@ -1,19 +1,24 @@
 import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { MdFavorite } from "react-icons/md";
 import { FaShoppingCart } from "react-icons/fa";
 import "../App.css";
 
 const Navbar = () => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
   return (
     <header className="site-header">
       <div className="navbar-inner">
         <div className="title">
-          <a
-            href="#top"
+          <button
+            type="button"
             className="brand-link"
+            onClick={() => navigate("/")}
           >
             <h1>Damascino</h1>
-          </a>
+          </button>
         </div>
 
         <nav
@@ -22,13 +27,42 @@ const Navbar = () => {
         >
           <ul className="nav-links">
             <li className="nav-link">
-              <a href="#home">Home</a>
+              <button
+                type="button"
+                className={`nav-btn ${pathname === "/" ? "is-active" : ""}`}
+                aria-current={pathname === "/" ? "page" : undefined}
+                onClick={() => navigate("/")}
+              >
+                Home
+              </button>
             </li>
             <li className="nav-link">
-              <a href="#products">Products</a>
+              <button
+                type="button"
+                className={`nav-btn ${
+                  pathname === "/products" || pathname.startsWith("/products/")
+                    ? "is-active"
+                    : ""
+                }`}
+                aria-current={
+                  pathname === "/products" || pathname.startsWith("/products/")
+                    ? "page"
+                    : undefined
+                }
+                onClick={() => navigate("/products")}
+              >
+                Products
+              </button>
             </li>
             <li className="nav-link">
-              <a href="#about">About Us</a>
+              <button
+                type="button"
+                className={`nav-btn ${pathname === "/about" ? "is-active" : ""}`}
+                aria-current={pathname === "/about" ? "page" : undefined}
+                onClick={() => navigate("/about")}
+              >
+                About Us
+              </button>
             </li>
           </ul>
         </nav>
@@ -38,6 +72,7 @@ const Navbar = () => {
             type="button"
             className="icon-btn"
             aria-label="Shopping cart"
+            onClick={() => navigate("/cart")}
           >
             <FaShoppingCart className="nav-icon" />
           </button>
@@ -45,6 +80,7 @@ const Navbar = () => {
             type="button"
             className="icon-btn"
             aria-label="Favorites"
+            onClick={() => navigate("/favorites")}
           >
             <MdFavorite className="nav-icon" />
           </button>
