@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
 
-function Checkout() {
+const Checkout = () => {
   const navigate = useNavigate();
 
   const [cart] = useState(() => {
@@ -241,6 +241,6 @@ function Checkout() {
       )}
     </section>
   );
-}
+};
 
 export default Checkout;

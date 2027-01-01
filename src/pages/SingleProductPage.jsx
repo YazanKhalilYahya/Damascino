@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaShoppingCart } from "react-icons/fa";
 import { MdFavorite, MdArrowBack } from "react-icons/md";
 import "../App.css";
+import { ShopContext } from "../context/ShopContext";
 
 function SingleProductPage() {
+  const { url } = use(ShopContext);
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -19,7 +21,7 @@ function SingleProductPage() {
       try {
         setLoading(true);
         setError(false);
-        const resp = await fetch(`https://fakestoreapi.com/products/${id}`);
+        const resp = await fetch(`${url}/${id}`);
         if (!resp.ok) {
           throw new Error("Product not found");
         }

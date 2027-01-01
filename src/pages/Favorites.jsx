@@ -4,7 +4,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import { FaShoppingCart } from "react-icons/fa";
 import "../App.css";
 
-function Favorites() {
+const Favorites = () => {
   const navigate = useNavigate();
 
   const [favorites, setFavorites] = useState(() => {
@@ -118,6 +118,6 @@ function Favorites() {
       )}
     </section>
   );
-}
+};
 
 export default Favorites;

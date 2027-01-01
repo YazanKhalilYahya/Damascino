@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FiTrash2, FiPlus, FiMinus } from "react-icons/fi";
 import "../App.css";
 
-function Cart() {
+const Cart = () => {
   const navigate = useNavigate();
 
   const [cart, setCart] = useState(() => {
@@ -114,6 +114,6 @@ function Cart() {
       )}
     </section>
   );
-}
+};
 
 export default Cart;

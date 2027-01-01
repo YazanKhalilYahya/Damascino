@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { use } from "react";
+import { ShopContext } from "../context/ShopContext";
 
 const Products = () => {
-  const url = "https://fakestoreapi.com/products";
+  const { url } = use(ShopContext);
   const [products, setProducts] = useState([]);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
